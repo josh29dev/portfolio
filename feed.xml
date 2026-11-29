@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>Joshua Dsouza · Technical Notes</title>
+  <link>https://joshua-dsouza-portfolio.lucidalbatross16.chatgpt.site/#writing</link>
+  <description>Notes on security engineering and browser software.</description>
+  <language>en</language>
+  <atom:link href="https://joshua-dsouza-portfolio.lucidalbatross16.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Where a browser vault draws its boundaries</title>
+    <link>https://joshua-dsouza-portfolio.lucidalbatross16.chatgpt.site/notes/browser-vault-boundaries/</link>
+    <guid isPermaLink="true">https://joshua-dsouza-portfolio.lucidalbatross16.chatgpt.site/notes/browser-vault-boundaries/</guid>
+    <category>Security</category>
+    <description>Authentication, decrypted memory, and the end of a session.</description>
+    <content:encoded>&lt;h2&gt;Start with the unlocked session&lt;/h2&gt;
+&lt;p&gt;Encryption protects stored data. Once an application decrypts a value to use it, the design also has to account for where the value lives and how long it stays available. Mapping that path is a practical first step when reviewing a browser vault.&lt;/p&gt;
+&lt;h2&gt;Design the lock behavior&lt;/h2&gt;
+&lt;p&gt;Manual lock and inactivity timeouts both need a well-defined effect. A useful review traces what happens to decrypted buffers, pending work, and UI state when a session closes.&lt;/p&gt;
+&lt;h2&gt;Keep copies in view&lt;/h2&gt;
+&lt;p&gt;Zeroization can clear buffers the application controls. A review should also follow copies across boundaries such as WebAssembly memory, worker messages, and UI state, where ownership and cleanup differ.&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>Giving streaming chat a listening mode</title>
+    <link>https://joshua-dsouza-portfolio.lucidalbatross16.chatgpt.site/notes/streaming-chat-audio/</link>
+    <guid isPermaLink="true">https://joshua-dsouza-portfolio.lucidalbatross16.chatgpt.site/notes/streaming-chat-audio/</guid>
+    <category>Interfaces</category>
+    <description>What changes when a model response has to be heard as well as read.</description>
+    <content:encoded>&lt;h2&gt;Separate display from playback&lt;/h2&gt;
+&lt;p&gt;A reader can follow a response as text arrives. Speech works best with a useful unit to pronounce, so a sentence queue can accumulate text while the interface continues displaying the stream.&lt;/p&gt;
+&lt;h2&gt;Treat cancellation as a first-class action&lt;/h2&gt;
+&lt;p&gt;Stopping playback should clear queued speech and update the visible controls. Starting a new response is another boundary worth handling explicitly, so old audio cannot carry over into a new answer.&lt;/p&gt;
+&lt;h2&gt;Keep text available&lt;/h2&gt;
+&lt;p&gt;Visible text lets readers skim, revisit details, and continue when playback is inconvenient or unavailable. The speech controls should work alongside the reading interface.&lt;/p&gt;
+</content:encoded>
+  </item>
+</channel>
+</rss>

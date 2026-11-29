@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in to the note editor</title>
+</head>
+<body>
+  <main>
+    <h1>Sign in to the note editor</h1>
+    <p>Use an auth token for your PocketBase superuser account. Generate one under
+      <a href="/_/">PocketBase Dashboard</a> → Collections → _superusers → Impersonate.</p>
+    <form action="/editor/sign-in" method="post">
+      <label for="token">Superuser auth token</label>
+      <input id="token" name="token" type="password" autocomplete="off" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <p>__SIGN_IN_STATUS__</p>
+  </main>
+</body>
+</html>

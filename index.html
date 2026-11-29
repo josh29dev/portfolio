@@ -1,0 +1,633 @@
+<!doctype html>
+<html
+    lang="en"
+    data-theme="paper"
+    data-type="editorial"
+    data-background="plain"
+>
+    <head>
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'sha256-D0ThZqLVYJCZde8LFp79ByAsvlrSY5CPswVr2bvT838='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+        />
+        <meta name="referrer" content="no-referrer" />
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Security engineering, browser software, and technical notes from Joshua Dsouza’s portfolio."
+        />
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title="Joshua Dsouza · Technical Notes"
+            href="/feed.xml"
+        />
+        <title>Joshua Dsouza</title>
+        <script>
+            (() => {
+                const domain = "";
+                const hosts = {
+                    zvault: "/projects/zvault/",
+                    microask: "/projects/microask/",
+                    "survey-bot": "/projects/survey-bot/",
+                };
+                const host = location.hostname;
+                const suffix = domain ? "." + domain : ".localhost";
+                const label = host.endsWith(suffix)
+                    ? host.slice(0, -suffix.length)
+                    : "";
+                if (Object.hasOwn(hosts, label)) {
+                    if (location.pathname === "/") {
+                        location.replace(
+                            hosts[label] + location.search + location.hash,
+                        );
+                    } else {
+                        const home = new URL(location.origin);
+                        home.hostname = domain || "localhost";
+                        addEventListener("DOMContentLoaded", () => {
+                            for (const link of document.querySelectorAll(
+                                'a[href="/"], a[href^="/#"]',
+                            )) {
+                                link.href = new URL(
+                                    link.getAttribute("href"),
+                                    home,
+                                ).href;
+                            }
+                        });
+                    }
+                }
+                try {
+                    for (const [key, options] of Object.entries({
+                        theme: [
+                            "paper",
+                            "ink",
+                            "moss",
+                            "slate",
+                            "cloud",
+                            "warm",
+                        ],
+                        type: [
+                            "editorial",
+                            "modern",
+                            "mono",
+                            "atkinson",
+                            "lora",
+                            "inter",
+                            "jetbrains",
+                        ],
+                        background: ["plain", "dots", "grid", "glow"],
+                    })) {
+                        const saved = localStorage.getItem("joshua-" + key);
+                        if (options.includes(saved))
+                            document.documentElement.dataset[key] = saved;
+                    }
+                } catch {}
+            })();
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/assets/site.css" />
+        <script defer src="/assets/preferences.js"></script>
+        <script defer src="/assets/showcase.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#main">Skip to content</a>
+        <header class="site-header">
+            <div class="frame header-layout">
+                <a class="brand flex items-center gap-3" href="/"
+                    ><span class="brand-mark" aria-hidden="true">JD</span
+                    ><span>Joshua Dsouza</span></a
+                >
+                <nav aria-label="Main" class="flex items-center gap-5">
+                    <a href="/#work">Work</a><a href="/#writing">Writing</a
+                    ><a href="/#about">About</a
+                    ><a href="/#qualifications">Qualifications</a>
+                </nav>
+                <div
+                    class="preferences flex items-center gap-1"
+                    aria-label="Reading preferences"
+                    role="group"
+                >
+                    <button
+                        type="button"
+                        data-cycle="theme"
+                        aria-label="Cycle color theme"
+                    >
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="12" cy="12" r="4" />
+                            <path
+                                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+                            />
+                        </svg>
+                    </button>
+                    <button
+                        type="button"
+                        data-cycle="background"
+                        aria-label="Cycle background"
+                    >
+                        <span aria-hidden="true">▧</span>
+                    </button>
+                    <button
+                        type="button"
+                        data-cycle="type"
+                        aria-label="Cycle reading font"
+                    >
+                        <span aria-hidden="true">Jd</span>
+                    </button>
+                </div>
+                <span
+                    id="preference-status"
+                    class="sr-only"
+                    role="status"
+                ></span>
+            </div>
+        </header>
+        <main id="main" class="frame">
+            <section
+                class="hero grid items-center gap-10 lg:grid-cols-[1fr_1.48fr]"
+                aria-labelledby="intro"
+            >
+                <aside
+                    data-filter-list
+                    class="updates"
+                    aria-labelledby="updates-title"
+                >
+                    <h2 id="updates-title">Updates</h2>
+                    <div
+                        class="list-filters"
+                        data-filters
+                        hidden
+                        aria-label="Filter by tag"
+                        role="group"
+                    >
+                        <button type="button" data-tag="" aria-pressed="true">
+                            All
+                        </button>
+                        <button
+                            type="button"
+                            data-tag="certification"
+                            aria-pressed="false"
+                        >
+                            #certification</button
+                        ><button
+                            type="button"
+                            data-tag="project"
+                            aria-pressed="false"
+                        >
+                            #project</button
+                        ><button
+                            type="button"
+                            data-tag="note"
+                            aria-pressed="false"
+                        >
+                            #note
+                        </button>
+                        <span class="sr-only" role="status"></span>
+                    </div>
+                    <ul class="note-list" role="list">
+                        <li data-tags="certification">
+                            <a class="note-link" href="#security-plus"
+                                >CompTIA Security+</a
+                            >
+                            <p class="link-meta">CompTIA · June 2026</p>
+                        </li>
+                        <li data-tags="project">
+                            <a class="note-link" href="/projects/zvault/">
+                                Z-Locker project
+                            </a>
+                            <p class="link-meta">Security engineering</p>
+                        </li>
+                        <li data-tags="note">
+                            <a
+                                class="note-link"
+                                href="/notes/browser-vault-boundaries/"
+                                >Where a browser vault draws its boundaries</a
+                            >
+                            <p class="link-meta">Technical note · Security</p>
+                        </li>
+                    </ul>
+                </aside>
+                <div>
+                    <p class="eyebrow hero-label">
+                        <span></span> Software engineer · Mumbai
+                    </p>
+                    <h1 id="intro">Joshua Dsouza<span>.</span></h1>
+                    <p class="hero-copy">
+                        I build secure software for the web, from browser-side
+                        vaults to AI interfaces.
+                    </p>
+                    <div class="hero-links flex flex-wrap items-center gap-5">
+                        <a class="primary" href="#work">Explore my work</a
+                        ><a class="secondary" href="/resume/">Résumé</a
+                        ><a class="text-link" href="#writing">Read my notes</a>
+                    </div>
+                    <ul
+                        class="social-links flex flex-wrap gap-3"
+                        role="list"
+                        aria-label="Contact and profiles"
+                    >
+                        <li>
+                            <a
+                                href="https://www.linkedin.com/in/joshua-dsouza2903"
+                                aria-label="LinkedIn"
+                                title="LinkedIn"
+                                ><svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M5 9v10m0-14v.01M10 19V9m0 4a4 4 0 0 1 8 0v6"
+                                    /></svg
+                            ></a>
+                        </li>
+                        <li>
+                            <a
+                                href="https://github.com/josh29dev?tab=repositories"
+                                aria-label="GitHub"
+                                title="GitHub"
+                                ><svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M9 19c-4 1-4-2-6-2m12 5v-3a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 7a4.4 4.4 0 0 0-.1-3.4S17.2 3.3 15 5a12 12 0 0 0-6 0C6.8 3.3 5.7 3.6 5.7 3.6A4.4 4.4 0 0 0 5.6 7a4.7 4.7 0 0 0-1.3 3.7c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 19v3"
+                                    /></svg
+                            ></a>
+                        </li>
+                        <li>
+                            <a
+                                href="mailto:josh29.developer@gmail.com"
+                                aria-label="Email"
+                                title="Email"
+                                ><svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect
+                                        x="3"
+                                        y="5"
+                                        width="18"
+                                        height="14"
+                                        rx="2"
+                                    />
+                                    <path d="m4 7 8 6 8-6" /></svg
+                            ></a>
+                        </li>
+                        <li>
+                            <a
+                                href="https://substack.com/@egosumjosh29"
+                                aria-label="Substack"
+                                title="Substack"
+                                ><svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M4 4h16M4 8h16M4 12h16v9l-8-4-8 4z"
+                                    /></svg
+                            ></a>
+                        </li>
+                        <li>
+                            <a
+                                href="https://www.duolingo.com/profile/JoshuaDsou16"
+                                aria-label="Duolingo"
+                                title="Duolingo"
+                                ><svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M4 9V5l4 3a8 8 0 0 1 8 0l4-3v4a8 8 0 1 1-16 0Z"
+                                    />
+                                    <circle cx="9" cy="12" r="1" />
+                                    <circle cx="15" cy="12" r="1" />
+                                    <path d="m11 15 1 1 1-1" /></svg
+                            ></a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            <section id="work" class="section" aria-labelledby="work-title">
+                <div class="section-head">
+                    <p class="eyebrow">Portfolio</p>
+                    <h2 id="work-title">Selected work</h2>
+                </div>
+                <nav
+                    class="work-index flex flex-wrap gap-2"
+                    aria-label="Select a project slide"
+                >
+                    <a href="#work-zvault" aria-current="true">ZVault</a
+                    ><a href="#work-microask">Microask</a
+                    ><a href="#work-survey-bot">Medical survey bot</a>
+                </nav>
+                <div
+                    class="work-slides"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Project slides"
+                >
+                    <article id="work-zvault" class="work-slide">
+                        <span class="project-icon"
+                            ><svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="5"
+                                    y="10"
+                                    width="14"
+                                    height="11"
+                                    rx="2"
+                                />
+                                <path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3" /></svg
+                        ></span>
+                        <div>
+                            <p class="eyebrow">Security engineering</p>
+                            <h3>ZVault</h3>
+                            <p>
+                                A browser-side vault for protecting sensitive
+                                text and files.
+                            </p>
+                            <p class="stack">
+                                Rust · WebAssembly · TypeScript · Web Workers
+                            </p>
+                            <a class="text-link" href="/projects/zvault/"
+                                >Read about ZVault</a
+                            >
+                        </div>
+                    </article>
+                    <article id="work-microask" class="work-slide">
+                        <span class="project-icon"
+                            ><svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M20 15a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2zM8 8h8m-8 4h5"
+                                /></svg
+                        ></span>
+                        <div>
+                            <p class="eyebrow">Browser extension</p>
+                            <h3>Microask</h3>
+                            <p>
+                                In-page AI chat with streaming responses, speech
+                                playback, and local or cloud inference.
+                            </p>
+                            <p class="stack">
+                                React · TypeScript · WXT · Ollama · Tailwind CSS
+                            </p>
+                            <a class="text-link" href="/projects/microask/"
+                                >Read about Microask</a
+                            >
+                        </div>
+                    </article>
+                    <article id="work-survey-bot" class="work-slide">
+                        <span class="project-icon"
+                            ><svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="5"
+                                    y="4"
+                                    width="14"
+                                    height="17"
+                                    rx="2"
+                                />
+                                <path d="M9 8h6m-6 4h6m-6 4h4" /></svg
+                        ></span>
+                        <div>
+                            <p class="eyebrow">Form automation</p>
+                            <h3>Medical survey bot</h3>
+                            <p>
+                                A guided mobile conversation for medical form
+                                submission and case management.
+                            </p>
+                            <p class="stack">
+                                Flutter · Zobot Cloud · Zoho CRM
+                            </p>
+                            <a class="text-link" href="/projects/survey-bot/"
+                                >Read about Medical survey bot</a
+                            >
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section
+                id="writing"
+                class="section writing grid gap-6 md:grid-cols-[1fr_2.15fr]"
+                aria-labelledby="writing-title"
+            >
+                <div class="section-head">
+                    <p class="eyebrow">Journal</p>
+                    <h2 id="writing-title">Technical notes</h2>
+                    <a class="text-link feed-link" href="/feed.xml"
+                        >Subscribe via RSS</a
+                    >
+                </div>
+                <ul class="note-list archive-list" role="list">
+
+                    <li>
+                        <a
+                            href="/notes/browser-vault-boundaries/"
+                            class="note-link"
+                            >Where a browser vault draws its boundaries</a
+                        >
+                        <span class="link-meta">Security · 1 min read</span>
+                    </li>
+                    <li>
+                        <a href="/notes/streaming-chat-audio/" class="note-link"
+                            >Giving streaming chat a listening mode</a
+                        >
+                        <span class="link-meta">Interfaces · 1 min read</span>
+                    </li>
+                </ul>
+                <script defer src="/assets/list-filters.js"></script>
+            </section>
+            <section
+                id="about"
+                class="section about grid gap-8 md:grid-cols-[1fr_2.15fr]"
+                aria-labelledby="about-title"
+            >
+                <div class="section-head">
+                    <p class="eyebrow">Background</p>
+                    <h2 id="about-title">About me</h2>
+                </div>
+                <div>
+                    <p>
+                        I’m a software engineer and CompTIA Security+ certified
+                        computer engineering graduate based in Mumbai. My work
+                        spans application security, browser extensions, backend
+                        systems, and AI interfaces.
+                    </p>
+                    <p>
+                        I studied Computer Engineering at St. Francis Institute
+                        of Technology.
+                    </p>
+                    <a
+                        class="text-link"
+                        href="mailto:josh29.developer@gmail.com"
+                        >Get in touch</a
+                    >
+                </div>
+            </section>
+            <section
+                id="qualifications"
+                class="section about grid gap-6 md:grid-cols-[1fr_2.15fr]"
+                aria-labelledby="qualifications-title"
+            >
+                <div class="section-head">
+                    <h2 id="qualifications-title">Qualifications</h2>
+                </div>
+                <div data-filter-list>
+                    <div
+                        class="list-filters"
+                        data-filters
+                        hidden
+                        aria-label="Filter by tag"
+                        role="group"
+                    >
+                        <button type="button" data-tag="" aria-pressed="true">
+                            All
+                        </button>
+                        <button
+                            type="button"
+                            data-tag="security"
+                            aria-pressed="false"
+                        >
+                            #security</button
+                        ><button
+                            type="button"
+                            data-tag="achievement"
+                            aria-pressed="false"
+                        >
+                            #achievement
+                        </button>
+                        <span class="sr-only" role="status"></span>
+                    </div>
+                    <ul class="credentials" role="list">
+                        <li
+                            data-tags="security"
+                            id="security-plus"
+                            class="credential"
+                        >
+                            <span class="credential-mark" aria-hidden="true"
+                                >Co</span
+                            >
+                            <div>
+                                <h3>
+                                    <a
+                                        class="text-link"
+                                        href="/qualifications/security-plus/"
+                                        >CompTIA Security+ ce</a
+                                    >
+                                </h3>
+                                <p>CompTIA</p>
+                                <p class="credential-meta">
+                                    Issued June 2026 · Expires June 2029
+                                </p>
+                            </div>
+                        </li>
+                        <li data-tags="achievement" class="credential">
+                            <span class="credential-mark" aria-hidden="true"
+                                >HD</span
+                            >
+                            <div>
+                                <h3>
+                                    <a
+                                        class="text-link"
+                                        href="https://hackerdna.com/certificates/achievement/62cfe33f-7423-493f-b3bc-18d430f371fc"
+                                        >HackerDNA Achievement Certificate</a
+                                    >
+                                </h3>
+                                <p>HackerDNA</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        <footer
+            class="frame footer flex flex-wrap items-center justify-between gap-4"
+        >
+            <span>Joshua Dsouza · Mumbai, India</span>
+            <div class="flex gap-5">
+                <a href="mailto:josh29.developer@gmail.com">Email</a
+                ><a href="https://www.linkedin.com/in/joshua-dsouza2903"
+                    >LinkedIn</a
+                >
+            </div>
+        </footer>
+    </body>
+</html>

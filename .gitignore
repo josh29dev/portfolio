@@ -1,0 +1,14 @@
+__pycache__/
+tools/sources/
+tools/pocketbase/pb_data/
+tools/pocketbase/pocketbase
+tools/pocketbase/pocketbase.exe
+tools/pocketbase_0.42.3_linux_amd64/
+/.git-local/
+/.aws/
+/.agents/
+/.codex/
+.env
+.env.*
+portfolio-public*.zip
+/tools/.editor.lock

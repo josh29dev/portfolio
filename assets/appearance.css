@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light;
+  --bg: #faf9f5;
+  --surface: #fff;
+  --fg: #252420;
+  --muted: #59564f;
+  --line: #e1ddd3;
+  --accent: #76502e;
+  --tint: #f2e9db;
+  --button: #463b2d;
+  --button-ink: #fff;
+  --art: #1b1931;
+  --art-ink: #cdc7ff;
+  --body: "DM Sans",system-ui,sans-serif;
+  --display: "Instrument Serif",Georgia,serif;
+  --mono: "IBM Plex Mono",monospace;
+  --display-weight: 400;
+  --display-track: -.025em;
+}
+
+[data-theme=ink] {
+  color-scheme: dark;
+  --bg: #171716;
+  --surface: #222220;
+  --fg: #f3f1ea;
+  --muted: #c2bfb5;
+  --line: #3b3a36;
+  --accent: #e3c895;
+  --tint: #353025;
+  --button: #e5d5b8;
+  --button-ink: #251f17;
+  --art: #26203c;
+  --art-ink: #e0d9ff;
+}
+
+[data-theme=moss] {
+  --bg: #f0f5ef;
+  --surface: #fafff9;
+  --fg: #17271d;
+  --muted: #425748;
+  --line: #ccd9cd;
+  --accent: #296246;
+  --tint: #dfeee3;
+  --button: #244c38;
+  --button-ink: #fff;
+  --art: #183528;
+  --art-ink: #b6ebc6;
+}
+
+[data-type=modern] {
+  --body: Manrope,system-ui,sans-serif;
+  --display: Manrope,system-ui,sans-serif;
+  --display-weight: 500;
+  --display-track: -.035em;
+}
+
+[data-type=mono] {
+  --body: "IBM Plex Mono",monospace;
+  --display: "IBM Plex Mono",monospace;
+  --display-weight: 500;
+  --display-track: -.04em;
+}
+
+[data-theme=slate] {
+  color-scheme: dark;
+  --bg: #242626;
+  --surface: #2c2f2e;
+  --fg: #edf0ee;
+  --muted: #bec6c1;
+  --line: #444b47;
+  --accent: #bfd7c5;
+  --tint: #353f39;
+  --button: #d5e3d7;
+  --button-ink: #242626;
+  --art: #18242e;
+  --art-ink: #b0daed;
+}
+
+[data-theme=cloud] {
+  --bg: #f4f5f1;
+  --surface: #fdfefb;
+  --fg: #25312b;
+  --muted: #4a5950;
+  --line: #d8e0d8;
+  --accent: #3a624b;
+  --tint: #e4eee5;
+  --button: #344e3e;
+  --button-ink: #fff;
+  --art: #18374f;
+  --art-ink: #c0e4fa;
+}
+
+[data-theme=warm] {
+  --bg: #faf4ee;
+  --surface: #fffaf5;
+  --fg: #372a23;
+  --muted: #685349;
+  --line: #e4d5ca;
+  --accent: #8a472a;
+  --tint: #f7e6d8;
+  --button: #673725;
+  --button-ink: #fff;
+  --art: #3f2b26;
+  --art-ink: #f5ccb4;
+}
+
+[data-type=atkinson] {
+  --body: "Atkinson Hyperlegible",system-ui,sans-serif;
+  --display: var(--body);
+  --display-track: -.015em;
+}
+
+[data-type=lora] {
+  --body: Lora,Georgia,serif;
+  --display: var(--body);
+}
+
+[data-type=inter] {
+  --body: Inter,system-ui,sans-serif;
+  --display: var(--body);
+  --display-weight: 500;
+}
+
+[data-type=jetbrains] {
+  --body: "JetBrains Mono",monospace;
+  --display: var(--body);
+  --display-track: -.045em;
+}

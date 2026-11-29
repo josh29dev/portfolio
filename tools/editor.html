@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio note editor</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/appearance.css">
+  <link rel="stylesheet" href="/editor/editor.css">
+  <script defer src="/assets/preferences.js?v=2"></script>
+  <script defer src="/editor/editor.js"></script>
+</head>
+<body data-editor-user="__EDITOR_USER__">
+  <main>
+    <form id="appearance"></form>
+    <form id="sign-out" action="/editor/sign-out" method="post"></form>
+    <form id="note" class="editor-layout" autocomplete="off">
+      <input type="hidden" name="existing">
+      <input type="hidden" name="mode" value="markdown">
+      <section class="metadata" aria-labelledby="details-heading">
+        <h2 id="details-heading">Note details</h2>
+        <label class="title-field">Title <input name="title" required></label>
+        <label>Topic <input name="topic" required></label>
+        <label>URL slug <input name="slug" placeholder="Generated from title"></label>
+        <label class="summary-field">Summary <textarea name="summary" rows="1" required></textarea></label>
+      </section>
+      <aside class="sidebar" aria-labelledby="editor-heading">
+        <header class="sidebar-header">
+          <h1 id="editor-heading">Note editor</h1>
+          <button class="quiet" type="submit" form="sign-out">Sign out</button>
+        </header>
+        <section class="management" aria-label="Published notes">
+          <label for="published">Published notes</label>
+          <select id="published"><option value="">Choose a note</option></select>
+          <div class="note-actions">
+            <button id="load" type="button" disabled>Edit</button>
+            <button id="remove" class="danger" type="button" disabled>Remove</button>
+            <button id="new" type="button">New note</button>
+          </div>
+        </section>
+        <section class="source" aria-labelledby="body-label">
+          <label for="body" id="body-label">Markdown</label>
+          <div class="toolbar" role="group" aria-label="Formatting">
+            <button type="button" data-prefix="## ">Heading</button>
+            <button type="button" data-prefix="**" data-suffix="**">Bold</button>
+            <button type="button" data-prefix="- ">List item</button>
+            <button type="button" data-prefix="`" data-suffix="`">Code</button>
+            <button type="button" data-prefix="[" data-suffix="](https://)">Link</button>
+          </div>
+          <textarea id="body" name="body" rows="16" required></textarea>
+          <p class="draft-hint">Drafts autosave in this browser.</p>
+        </section>
+        <div class="editor-preferences" role="group" aria-label="Appearance">
+          <label>Theme
+            <select form="appearance" data-preference="theme">
+              <option value="paper">Paper</option>
+              <option value="ink">Ink</option>
+              <option value="moss">Moss</option>
+              <option value="slate">Slate</option>
+              <option value="cloud">Cloud</option>
+              <option value="warm">Warm</option>
+            </select>
+          </label>
+          <label>Font
+            <select form="appearance" data-preference="type">
+              <option value="editorial">Editorial</option>
+              <option value="modern">Modern</option>
+              <option value="mono">Mono</option>
+              <option value="atkinson">Atkinson Hyperlegible</option>
+              <option value="lora">Lora</option>
+              <option value="inter">Inter</option>
+              <option value="jetbrains">JetBrains Mono</option>
+            </select>
+          </label>
+          <span id="preference-status" class="sr-only" role="status"></span>
+        </div>
+        <div class="publish">
+          <button class="primary" type="submit" id="publish">Publish to local site</button>
+          <p id="status" role="status"></p>
+        </div>
+      </aside>
+      <section class="preview-panel" aria-labelledby="preview-label">
+        <h2 id="preview-label">Live preview</h2>
+        <article id="preview"></article>
+      </section>
+    </form>
+  </main>
+</body>
+</html>
