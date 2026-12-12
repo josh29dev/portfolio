@@ -2,7 +2,21 @@
 
 ## Unreleased
 
+- Renamed Medical survey bot to FormForger and removed it from Selected work for now. Microask and ZVault have captioned project slides with a styled scrollbar.
+- Set Inter as the default body font, set Manrope for headings, switched monospace to JetBrains Mono, and sharpened corners. Dark themes distinguish headings, links, and emphasis.
+- Anchored the Updates heading and made the homepage social icons open and copy their links with confirmation.
+- Published Markdown notes use Markstream with a static HTML fallback. Mermaid chart support loads only on notes with Mermaid fences.
+
+### Security
+
+- Rate limit waitlist submissions and reject control characters in note links.
+
 ### Added
+
+- Each project has an early-access waitlist with a two-step signup indicator
+  and email storage in Cloudflare D1 when deployed with the Worker.
+- The reading controls cycle through three text sizes and remember the
+  selected size across portfolio pages.
 
 - Theme and font selectors in the editor share appearance preferences with the
   portfolio on the same origin.
@@ -17,6 +31,9 @@
 - Repository instructions and a production readiness checklist.
 
 ### Changed
+
+- Selected work uses a responsive grid of linked project cards. Heading
+  sizes, focus outlines, and form feedback have been refined.
 
 - The Security+ certificate page displays the Credly-hosted badge and links
   to the public credential for verification.

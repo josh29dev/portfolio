@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en" data-theme="paper" data-type="editorial" data-background="plain">
+<html lang="en" data-theme="paper" data-type="inter" data-background="plain">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-D0ThZqLVYJCZde8LFp79ByAsvlrSY5CPswVr2bvT838='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-D0ThZqLVYJCZde8LFp79ByAsvlrSY5CPswVr2bvT838='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A browser-side vault for protecting sensitive text and files.">
@@ -37,10 +37,10 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
   <script defer src="/assets/preferences.js"></script>
-  <script defer src="/assets/showcase.js"></script>
+  <script defer src="/assets/waitlist.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,6 +60,31 @@
     <article class="reading">
       <a class="text-link back" href="/#work">All work</a>
       <header class="reading-head"><p class="eyebrow">Security engineering</p><h1>ZVault</h1><p class="lede">A browser-side vault for protecting sensitive text and files.</p><p class="stack">Rust · WebAssembly · TypeScript · Web Workers</p></header>
+      <section class="waitlist" aria-labelledby="waitlist-title">
+        <ol class="waitlist-steps" aria-label="Signup progress">
+          <li aria-current="step">1. Join waitlist</li>
+          <li>2. On the list</li>
+        </ol>
+        <h2 id="waitlist-title">Get early access</h2>
+        <p>Leave your email to hear when this project opens for early access.</p>
+        <form class="waitlist-form" action="/api/waitlist" method="post">
+          <input type="hidden" name="project" value="zvault">
+          <div hidden>
+            <label>Company website <input name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <label for="waitlist-email">Email address</label>
+          <input id="waitlist-email" type="email" name="email" autocomplete="email" spellcheck="false" maxlength="254" required aria-describedby="waitlist-privacy waitlist-error">
+          <p id="waitlist-privacy">Your email is used for updates about this project.</p>
+          <button class="primary" type="submit">Join waitlist</button>
+        </form>
+        <p id="waitlist-error" role="alert"></p>
+        <p id="waitlist-status" role="status"></p>
+        <div class="waitlist-success" hidden>
+          <strong tabindex="-1">You&rsquo;re on the list.</strong>
+          <p>We&rsquo;ll email you when early access opens.</p>
+          <a class="text-link" href="/#work">Explore more projects</a>
+        </div>
+      </section>
       <section><h2>The problem</h2><p>A browser-side vault has to keep secrets usable while limiting when decrypted data is available. ZVault was designed around secure authentication, session boundaries, and memory handling.</p></section><section><h2>The architecture</h2><p>The vault uses a multi-key architecture and supports password and passkey authentication. The Rust core is delivered as a WebAssembly-powered TypeScript SDK for web applications.</p></section><section><h2>Session and memory controls</h2><p>The implementation uses zeroization and automatic memory shredding alongside inactivity timeouts and rate limiting. Vitest covers frontend behavior.</p></section>
     </article></main>
 <footer class="frame footer flex flex-wrap items-center justify-between gap-4"><span>Joshua Dsouza · Mumbai, India</span><div class="flex gap-5"><a href="mailto:josh29.developer@gmail.com">Email</a><a href="https://www.linkedin.com/in/joshua-dsouza2903">LinkedIn</a></div></footer>

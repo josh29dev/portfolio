@@ -58,3 +58,51 @@ python3 tools/note_editor.py --export /tmp/portfolio-public.zip
 Use a new filename for each export. Deploy only the contents of this ZIP.
 It excludes the editor, the CMS database, and unpublished content. Replace the
 previous deployed snapshot so removed pages disappear.
+
+## Project waitlists
+
+The project pages submit to the same-origin Cloudflare Worker at
+`/api/waitlist`. The Worker saves the project, normalized email address, and
+signup timestamp in a private D1 database. Repeat submissions for the same
+email and project leave the original row in place. Launch emails are sent
+separately.
+
+From the workspace root, create a fresh public ZIP and extract it to a fresh
+`portfolio-public` directory. Wrangler serves that directory as static assets.
+
+```powershell
+python tools/note_editor.py --export portfolio-public.zip
+Expand-Archive portfolio-public.zip portfolio-public
+npx wrangler d1 migrations apply WAITLIST --local --config tools/waitlist/wrangler.toml
+npx wrangler dev --config tools/waitlist/wrangler.toml
+```
+
+Open the URL printed by Wrangler to test submissions. The PocketBase preview
+continues to serve the portfolio and editor for content work.
+
+For production, create a D1 database called `portfolio-waitlist` with
+`npx wrangler d1 create portfolio-waitlist` and replace the placeholder
+`database_id` in `tools/waitlist/wrangler.toml` with the resulting ID. Then run
+
+```powershell
+npx wrangler d1 migrations apply WAITLIST --remote --config tools/waitlist/wrangler.toml
+npx wrangler deploy --config tools/waitlist/wrangler.toml
+```
+
+Signups can be reviewed in the D1 console or with
+`npx wrangler d1 execute WAITLIST --remote --config tools/waitlist/wrangler.toml --command "SELECT project, email, joined_at FROM waitlist_entries ORDER BY joined_at DESC"`.
+
+## Charts in published notes
+
+In Markdown mode, use a Mermaid code fence. For example:
+
+````markdown
+```mermaid
+pie title Requests by source
+    "Local" : 8
+    "Cloud" : 5
+```
+````
+
+The published page loads the chart renderer on demand. The RSS feed and static
+HTML fallback include the chart source as a code block.

@@ -12,3 +12,7 @@ tools/pocketbase_0.42.3_linux_amd64/
 .env.*
 portfolio-public*.zip
 /tools/.editor.lock
+
+/portfolio-public/
+/tools/waitlist/.wrangler/
+/security_review.md

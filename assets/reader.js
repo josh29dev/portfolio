@@ -17,3 +17,10 @@ for (const [key, value] of [['format', 'site'], ['alignment', 'justify']]) {
   });
 }
 menu.hidden = false;
+
+const source = document.querySelector('.note-markdown');
+if (source) {
+  import('/assets/note-markdown.js')
+    .then(({ renderMarkdown }) => renderMarkdown(source))
+    .catch(error => console.warn('Using the static note content.', error));
+}

@@ -29,3 +29,21 @@ if (slides) {
   slides.addEventListener('scroll', updateCurrent, { passive: true });
   updateCurrent();
 }
+
+const status = document.querySelector('.social-status');
+if (status && navigator.clipboard?.writeText) {
+  for (const link of document.querySelectorAll('.social-links a')) {
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const name = link.getAttribute('aria-label');
+    link.title = 'Open and copy ' + name + ' link';
+    link.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(link.href);
+        status.textContent = name + ' link copied.';
+      } catch {
+        status.textContent = 'Could not copy the ' + name + ' link.';
+      }
+    });
+  }
+}

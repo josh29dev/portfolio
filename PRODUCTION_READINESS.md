@@ -5,6 +5,8 @@ deployment is pending.
 
 ## Verified locally
 
+- [x] The three project pages loaded from the Wrangler preview. Repeat
+  signups produced one D1 entry per project in the disposable database.
 - [x] PocketBase 0.42.3 applied the `portfolio_notes` migration, and a
   temporary database passed record create, read, update, and delete checks.
 - [x] PocketBase's JavaScript runtime passed public-route, redirect, missing
@@ -17,6 +19,18 @@ deployment is pending.
 
 ## Before deployment
 
+- [ ] Verify the project slides, stable Updates heading, and clipboard controls in desktop and mobile browsers.
+- [ ] Verify Markstream and a Mermaid chart in a published note with the deployed content policy and CDN access. Confirm the static fallback with JavaScript disabled.
+
+- [ ] Verify that the deployed waitlist returns HTTP 429 when the signup
+  limit is exceeded and accepts submissions again after the limit resets.
+
+- [ ] Provision the waitlist D1 database and apply its migration. Deploy the
+  Worker with the public export and verify a disposable signup and repeat
+  signup for each project. Confirm the expected rows in D1 and remove the
+  disposable entries.
+- [ ] Verify the project cards, text-size control, and signup form with a
+  keyboard and mobile browser, including error recovery and confirmation.
 - [ ] Confirm the production host and public URL. The export workflow is
   ready for static hosting. PocketBase currently binds to localhost and also
   hosts the CMS API and admin dashboard.

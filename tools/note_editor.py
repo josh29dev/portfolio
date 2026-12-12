@@ -6,7 +6,6 @@ import sys
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from email.utils import format_datetime
-from fcntl import LOCK_EX, flock
 from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -15,8 +14,6 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile
 
-import markdown
-
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = '<ul class="note-list archive-list" role="list">'
 TEMPLATE = Path(__file__).with_name("note-template.html")
@@ -24,6 +21,8 @@ SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 
 
 def render(data):
+    import markdown
+
     title, topic, summary, body = (
         data[key].strip() for key in ("title", "topic", "summary", "body")
     )
@@ -53,11 +52,10 @@ def render(data):
             for name, value in attrs:
                 if (tag, name) in {("code", "class"), ("ol", "start"), ("a", "title")}:
                     continue
-                if (tag, name) == ("a", "href") and not (
-                    urlsplit(value).scheme.lower() not in {"", "https", "http", "mailto"}
-                    or any(ord(char) < 32 for char in value)
-                ):
-                    continue
+                if (tag, name) == ("a", "href") and value is not None:
+                    if not any(ord(char) < 32 or ord(char) == 127 for char in value):
+                        if urlsplit(value).scheme in {"", "https", "http", "mailto"}:
+                            continue
                 raise ValueError("Use a relative link or an HTTP, HTTPS, or email link.")
 
     NoteMarkup().feed(content)
@@ -65,7 +63,11 @@ def render(data):
 
 
 def render_page(note, template):
-    _, title, topic, summary, _, content, _ = note
+    _, title, topic, summary, body, content, mode = note
+    source = (
+        f'\n      <template class="note-markdown">{escape(body)}</template>'
+        if mode == "markdown" else ""
+    )
     page = template
     header = (
         f'<p class="eyebrow">{escape(topic)}</p><h1>{escape(title)}</h1>'
@@ -75,7 +77,10 @@ def render_page(note, template):
         r"<title>.*?</title>": f"<title>{escape(title)} · Joshua Dsouza</title>",
         r'<meta name="description" content="[^"]*">': f'<meta name="description" content="{escape(summary)}">',
         r'<header class="reading-head">.*?</header>': f'<header class="reading-head">{header}</header>',
-        r'<section class="note-content">.*?</section>': f'<section class="note-content">{content}</section>',
+        (
+            r'<section class="note-content">.*?</section>'
+            r'(?:\s*<template class="note-markdown">.*?</template>)?'
+        ): f'<section class="note-content">{content}</section>{source}',
     }
     for pattern, replacement in replacements.items():
         page, count = re.subn(pattern, lambda _: replacement, page, count=1, flags=re.S)
@@ -121,6 +126,8 @@ def load_note(slug):
         saved = json.loads(source.read_text(encoding="utf-8"))
         if saved["content"].strip() == fields["body"]:
             fields.update(body=saved["body"], mode=saved["mode"])
+    elif match := re.search(r'<template class="note-markdown">(.*?)</template>', page, re.S):
+        fields.update(body=unescape(match[1]), mode="markdown")
     return fields
 
 
@@ -318,7 +325,15 @@ def content_lock():
     # PocketBase can handle concurrent editor requests. Serialize file writes
     # and their associated CMS changes across the CLI and editor processes.
     with (ROOT / "tools" / ".editor.lock").open("a") as lock:
-        flock(lock, LOCK_EX)
+        if sys.platform == "win32":
+            from msvcrt import LK_LOCK, locking
+
+            lock.seek(0)
+            locking(lock.fileno(), LK_LOCK, 1)
+        else:
+            from fcntl import LOCK_EX, flock
+
+            flock(lock, LOCK_EX)
         yield
 
 

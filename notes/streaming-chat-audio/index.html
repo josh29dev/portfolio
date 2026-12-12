@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en" data-theme="paper" data-type="editorial" data-background="plain">
+<html lang="en" data-theme="paper" data-type="inter" data-background="plain">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-D0ThZqLVYJCZde8LFp79ByAsvlrSY5CPswVr2bvT838='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh https://cdn.jsdelivr.net 'sha256-D0ThZqLVYJCZde8LFp79ByAsvlrSY5CPswVr2bvT838='; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="What changes when a model response has to be heard as well as read.">
@@ -37,10 +37,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
   <script defer src="/assets/preferences.js"></script>
-  <script defer src="/assets/showcase.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -75,6 +74,17 @@
 <h2>Keep text available</h2>
 <p>Visible text lets readers skim, revisit details, and continue when playback is inconvenient or unavailable. The speech controls should work alongside the reading interface.</p>
 </section>
+      <template class="note-markdown">## Separate display from playback
+
+A reader can follow a response as text arrives. Speech works best with a useful unit to pronounce, so a sentence queue can accumulate text while the interface continues displaying the stream.
+
+## Treat cancellation as a first-class action
+
+Stopping playback should clear queued speech and update the visible controls. Starting a new response is another boundary worth handling explicitly, so old audio cannot carry over into a new answer.
+
+## Keep text available
+
+Visible text lets readers skim, revisit details, and continue when playback is inconvenient or unavailable. The speech controls should work alongside the reading interface.</template>
     </article></main>
 <footer class="frame footer flex flex-wrap items-center justify-between gap-4"><span>Joshua Dsouza · Mumbai, India</span><div class="flex gap-5"><a href="mailto:josh29.developer@gmail.com">Email</a><a href="https://www.linkedin.com/in/joshua-dsouza2903">LinkedIn</a></div></footer>
 </body></html>

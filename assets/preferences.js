@@ -1,16 +1,32 @@
 const choices = {
   theme: [['paper', 'Paper'], ['ink', 'Ink'], ['moss', 'Moss'], ['slate', 'Slate'], ['cloud', 'Cloud'], ['warm', 'Warm']],
-  type: [['editorial', 'Editorial'], ['modern', 'Modern'], ['mono', 'Mono'], ['atkinson', 'Atkinson Hyperlegible'], ['lora', 'Lora'], ['inter', 'Inter'], ['jetbrains', 'JetBrains Mono']],
+  type: [['inter', 'Inter'], ['modern', 'Manrope'], ['atkinson', 'Atkinson Hyperlegible'], ['lora', 'Lora'], ['jetbrains', 'JetBrains Mono']],
   background: [['plain', 'Plain'], ['dots', 'Dots'], ['grid', 'Grid'], ['glow', 'Glow']],
+  size: [['standard', '100%'], ['large', '112.5%'], ['extra-large', '125%']],
 };
+
+const sizeControls = document.querySelector('.preferences:has([data-cycle="type"])');
+if (sizeControls) {
+  const sizeButton = document.createElement('button');
+  sizeButton.type = 'button';
+  sizeButton.dataset.cycle = 'size';
+  sizeControls.append(sizeButton);
+}
+
+try {
+  const size = localStorage.getItem('joshua-size');
+  if (choices.size.some(([value]) => value === size)) document.documentElement.dataset.size = size;
+} catch {}
 
 for (const button of document.querySelectorAll('[data-cycle]')) {
   const key = button.dataset.cycle;
-  const label = { theme: 'Theme', type: 'Font', background: 'Background' }[key];
+  const label = { theme: 'Theme', type: 'Font', background: 'Background', size: 'Text size' }[key];
   const values = choices[key];
   const root = document.documentElement;
+  if (key === 'type' && root.dataset.type === 'mono') root.dataset.type = 'jetbrains';
   let index = Math.max(0, values.findIndex(([value]) => value === root.dataset[key]));
   const setLabel = () => {
+    if (key === 'size') button.textContent = values[index][1];
     const text = label + ': ' + values[index][1] + '. Activate to cycle.';
     button.setAttribute('aria-label', text);
     button.title = text;

@@ -11,10 +11,10 @@
   --button-ink: #fff;
   --art: #1b1931;
   --art-ink: #cdc7ff;
-  --body: "DM Sans",system-ui,sans-serif;
-  --display: "Instrument Serif",Georgia,serif;
-  --mono: "IBM Plex Mono",monospace;
-  --display-weight: 400;
+  --body: Inter,system-ui,sans-serif;
+  --display: Manrope,system-ui,sans-serif;
+  --mono: "JetBrains Mono",monospace;
+  --display-weight: 700;
   --display-track: -.025em;
 }
 
@@ -48,15 +48,13 @@
 }
 
 [data-type=modern] {
-  --body: Manrope,system-ui,sans-serif;
-  --display: Manrope,system-ui,sans-serif;
+  --body: "DM Sans",system-ui,sans-serif;
   --display-weight: 500;
   --display-track: -.035em;
 }
 
 [data-type=mono] {
-  --body: "IBM Plex Mono",monospace;
-  --display: "IBM Plex Mono",monospace;
+  --body: "JetBrains Mono",monospace;
   --display-weight: 500;
   --display-track: -.04em;
 }
@@ -106,23 +104,19 @@
 
 [data-type=atkinson] {
   --body: "Atkinson Hyperlegible",system-ui,sans-serif;
-  --display: var(--body);
   --display-track: -.015em;
 }
 
 [data-type=lora] {
   --body: Lora,Georgia,serif;
-  --display: var(--body);
 }
 
 [data-type=inter] {
   --body: Inter,system-ui,sans-serif;
-  --display: var(--body);
   --display-weight: 500;
 }
 
 [data-type=jetbrains] {
   --body: "JetBrains Mono",monospace;
-  --display: var(--body);
   --display-track: -.045em;
 }
