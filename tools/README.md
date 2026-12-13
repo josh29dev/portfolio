@@ -55,8 +55,8 @@ Ink is the default on a first visit. The palette button cycles through the
 themes and saves the chosen theme in the browser. The portfolio and editor
 share that preference when served from the same origin.
 
-The JetBrains Mono `Jd` favicon lives in `assets/favicon.svg` and is included
-in the public export. Both homepage CompTIA Security+ links open the public
+The white favicon with navy JetBrains Mono `Jd` initials lives in
+`assets/favicon.svg` and is included in the public export. Both homepage CompTIA Security+ links open the public
 Credly badge directly.
 
 ## Public export
@@ -114,5 +114,7 @@ pie title Requests by source
 ```
 ````
 
-The published page loads the chart renderer on demand. The RSS feed and static
-HTML fallback include the chart source as a code block.
+The published page displays static HTML first. Select **Load Markdown view**
+in **Reading options** to load the Markdown renderer. Mermaid loads on demand
+for chart fences. The RSS feed and static HTML include the chart source as a
+code block.

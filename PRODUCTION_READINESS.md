@@ -20,9 +20,11 @@ deployment is pending.
 ## Before deployment
 
 - [ ] Confirm the palette button cycles themes and Ink loads on a first visit.
-- [ ] Confirm the Jd favicon appears in browser tabs on the deployed site.
+- [ ] Confirm the white favicon with navy Jd initials appears in deployed browser tabs.
 - [ ] Verify the project slides, stable Updates heading, and clipboard controls in desktop and mobile browsers.
-- [ ] Verify Markstream and a Mermaid chart in a published note with the deployed content policy and CDN access. Confirm the static fallback with JavaScript disabled.
+- [ ] Verify a deployed note loads renderer modules only after Load Markdown
+  view is selected. Check a Mermaid chart and confirm the static article
+  remains readable with JavaScript disabled or the CDN blocked.
 
 - [ ] Verify that the deployed waitlist returns HTTP 429 when the signup
   limit is exceeded and accepts submissions again after the limit resets.

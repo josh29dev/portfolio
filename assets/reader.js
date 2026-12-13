@@ -18,9 +18,28 @@ for (const [key, value] of [['format', 'site'], ['alignment', 'justify']]) {
 }
 menu.hidden = false;
 
-const source = document.querySelector('.note-markdown');
+const source = article.querySelector('.note-markdown');
 if (source) {
-  import('/assets/note-markdown.js')
-    .then(({ renderMarkdown }) => renderMarkdown(source))
-    .catch(error => console.warn('Using the static note content.', error));
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Load Markdown view';
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  menu.querySelector('div').append(button);
+  menu.append(status);
+
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    status.textContent = 'Loading Markdown view…';
+    try {
+      const { renderMarkdown } = await import('/assets/note-markdown.js');
+      await renderMarkdown(source);
+      button.textContent = 'Markdown view loaded';
+      status.textContent = 'Markdown view loaded.';
+    } catch (error) {
+      console.warn('Using the static note content.', error);
+      status.textContent = 'Could not load the Markdown view. The article is still available below.';
+      button.disabled = false;
+    }
+  });
 }

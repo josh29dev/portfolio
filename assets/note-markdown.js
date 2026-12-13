@@ -14,7 +14,6 @@ export async function renderMarkdown(source) {
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = stylesheet;
-  document.head.append(link);
 
   const rendered = document.createElement('section');
   rendered.className = 'note-content';
@@ -29,15 +28,23 @@ export async function renderMarkdown(source) {
   const app = createApp({
     render: () => h(MarkdownRender, { content, final: true, htmlPolicy: 'escape', renderCodeBlocksAsPre: true, isDark: dark.value }),
   });
+  let mounted = false;
   try {
+    await new Promise((resolve, reject) => {
+      link.onload = resolve;
+      link.onerror = () => reject(new Error('Could not load Markdown styles'));
+      document.head.append(link);
+    });
+    dark.value = ['ink', 'slate'].includes(root.dataset.theme);
     app.mount(rendered);
+    mounted = true;
     await nextTick();
     if (!rendered.textContent.trim()) throw new Error('Empty Markdown output');
     theme.observe(root, { attributeFilter: ['data-theme'] });
     fallback.hidden = true;
     rendered.hidden = false;
   } catch (error) {
-    app.unmount();
+    if (mounted) app.unmount();
     rendered.remove();
     link.remove();
     throw error;

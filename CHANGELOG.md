@@ -2,10 +2,12 @@
 
 ## Unreleased
 
+- Updated the project slides and pages to describe Microask as a private
+  personalising browser agent and zVault as a streaming, resumable
+  cryptography engine.
 - Renamed Medical survey bot to FormForger and removed it from Selected work for now. Microask and ZVault have captioned project slides with a styled scrollbar.
 - Set Inter as the default body font, set Manrope for headings, switched monospace to JetBrains Mono, and sharpened corners. Dark themes distinguish headings, links, and emphasis.
 - Anchored the Updates heading and made the homepage social icons open and copy their links with confirmation.
-- Published Markdown notes use Markstream with a static HTML fallback. Mermaid chart support loads only on notes with Mermaid fences.
 
 ### Security
 
@@ -13,7 +15,8 @@
 
 ### Added
 
-- A JetBrains Mono `Jd` favicon and matching initials beside the site name.
+- A white favicon with navy JetBrains Mono `Jd` initials. The same initials
+  appear beside the site name.
 - Each project has an early-access waitlist with a two-step signup indicator
   and email storage in Cloudflare D1 when deployed with the Worker.
 - The reading controls cycle through three text sizes and remember the
@@ -32,6 +35,9 @@
 - Repository instructions and a production readiness checklist.
 
 ### Changed
+
+- Notes display static HTML first. **Load Markdown view** in Reading options
+  loads Vue and Markstream on request. Mermaid loads on demand for diagrams.
 
 - Selected work uses a responsive grid of linked project cards. Heading
   sizes, focus outlines, and form feedback have been refined.
