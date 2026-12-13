@@ -49,6 +49,16 @@ python3 tools/note_editor.py --sync-pocketbase
 With the token exported, `python3 tools/note_editor.py --check-pocketbase`
 also checks authenticated access without changing notes.
 
+## Site appearance and credentials
+
+Ink is the default on a first visit. The palette button cycles through the
+themes and saves the chosen theme in the browser. The portfolio and editor
+share that preference when served from the same origin.
+
+The JetBrains Mono `Jd` favicon lives in `assets/favicon.svg` and is included
+in the public export. Both homepage CompTIA Security+ links open the public
+Credly badge directly.
+
 ## Public export
 
 ```sh

@@ -13,6 +13,7 @@
 
 ### Added
 
+- A JetBrains Mono `Jd` favicon and matching initials beside the site name.
 - Each project has an early-access waitlist with a two-step signup indicator
   and email storage in Cloudflare D1 when deployed with the Worker.
 - The reading controls cycle through three text sizes and remember the
@@ -35,8 +36,9 @@
 - Selected work uses a responsive grid of linked project cards. Heading
   sizes, focus outlines, and form feedback have been refined.
 
-- The Security+ certificate page displays the Credly-hosted badge and links
-  to the public credential for verification.
+- Both homepage Security+ links open the public Credly badge directly.
+- The theme button uses a palette icon. Ink is the default on a first visit,
+  and returning visitors keep their saved theme.
 
 - The editor places note details and live preview in the main workspace, with
   writing, note management, and publishing controls in a left sidebar.
@@ -52,4 +54,5 @@
 
 ### Removed
 
+- The standalone Security+ certificate page.
 - Regenerable local artifacts and an empty directory left by a removed note.

@@ -267,7 +267,7 @@ def export(destination):
     for directory in ("notes", "projects", "qualifications", "resume"):
         paths.extend((ROOT / directory).rglob("index.html"))
     paths.extend(path for path in (ROOT / "assets").iterdir()
-                 if path.suffix in {".css", ".js", ".pdf", ".webp"})
+                 if path.suffix in {".css", ".js", ".pdf", ".webp", ".svg"})
     with ZipFile(destination, "x", ZIP_DEFLATED) as archive:
         for path in sorted(paths):
             if path.is_file() and not path.is_symlink():

@@ -6,7 +6,7 @@ routerAdd("GET", "/{path...}", (e) => {
         file = "index.html";
     } else if (/^(?:index\.html|404\.html|feed\.xml)$/.test(route)) {
         file = route;
-    } else if (/^assets\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(?:css|js|pdf|webp)$/.test(route)) {
+    } else if (/^assets\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(?:css|js|pdf|webp|svg)$/.test(route)) {
         file = route;
     } else if (/^(?:resume|(?:notes|projects|qualifications)\/[a-z0-9]+(?:-[a-z0-9]+)*)(?:\/|\/index\.html)?$/.test(route)) {
         file = route.replace(/(?:\/index\.html|\/)$/, "") + "/index.html";

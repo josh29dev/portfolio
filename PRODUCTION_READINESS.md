@@ -19,6 +19,8 @@ deployment is pending.
 
 ## Before deployment
 
+- [ ] Confirm the palette button cycles themes and Ink loads on a first visit.
+- [ ] Confirm the Jd favicon appears in browser tabs on the deployed site.
 - [ ] Verify the project slides, stable Updates heading, and clipboard controls in desktop and mobile browsers.
 - [ ] Verify Markstream and a Mermaid chart in a published note with the deployed content policy and CDN access. Confirm the static fallback with JavaScript disabled.
 
@@ -57,7 +59,7 @@ deployment is pending.
 
 - [ ] Deploy the approved public artifact. Verify HTTPS, the homepage,
   representative project and note routes, RSS, and the résumé download.
-- [ ] Verify that the deployed Security+ page loads the Credly badge, links
-  to the public credential, and returns 404 for the former image URL.
+- [ ] Verify that both homepage Security+ links open the public Credly badge
+  and that the former certificate page and image URL return 404.
 - [ ] Check that removed pages and private routes are unavailable on the
   public host. Roll back to the previous artifact if a release check fails.
