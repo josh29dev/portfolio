@@ -10,7 +10,7 @@ run_worker_first = ["/api/waitlist"]
 [[d1_databases]]
 binding = "WAITLIST"
 database_name = "portfolio-waitlist"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "b732c5f5-4ad7-4a4c-bbe4-247b210ee9f3"
 
 [[ratelimits]]
 name = "SIGNUP_LIMIT"

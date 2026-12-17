@@ -90,9 +90,8 @@ npx wrangler dev --config tools/waitlist/wrangler.toml
 Open the URL printed by Wrangler to test submissions. The PocketBase preview
 continues to serve the portfolio and editor for content work.
 
-For production, create a D1 database called `portfolio-waitlist` with
-`npx wrangler d1 create portfolio-waitlist` and replace the placeholder
-`database_id` in `tools/waitlist/wrangler.toml` with the resulting ID. Then run
+The production `WAITLIST` binding points to the provisioned `portfolio-waitlist`
+D1 database. Apply any pending remote migrations before deploying the Worker.
 
 ```powershell
 npx wrangler d1 migrations apply WAITLIST --remote --config tools/waitlist/wrangler.toml

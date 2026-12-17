@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Provisioned the portfolio waitlist database in Cloudflare D1 and applied its initial migration.
 - Updated the project slides and pages to describe Microask as a private
   personalising browser agent and zVault as a streaming, resumable
   cryptography engine.

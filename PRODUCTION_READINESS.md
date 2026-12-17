@@ -29,8 +29,8 @@ deployment is pending.
 - [ ] Verify that the deployed waitlist returns HTTP 429 when the signup
   limit is exceeded and accepts submissions again after the limit resets.
 
-- [ ] Provision the waitlist D1 database and apply its migration. Deploy the
-  Worker with the public export and verify a disposable signup and repeat
+- [x] Provision the `portfolio-waitlist` D1 database and apply its migration.
+- [ ] Deploy the Worker with the public export and verify a disposable signup and repeat
   signup for each project. Confirm the expected rows in D1 and remove the
   disposable entries.
 - [ ] Verify the project cards, text-size control, and signup form with a
