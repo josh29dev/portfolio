@@ -1,7 +1,7 @@
 # Production readiness
 
-**Status:** Local implementation is ready for integration checks. Production
-deployment is pending.
+**Status:** The waitlist Worker is live and signup storage is verified. The
+remaining portfolio release checks are tracked below.
 
 ## Verified locally
 
@@ -30,9 +30,9 @@ deployment is pending.
   limit is exceeded and accepts submissions again after the limit resets.
 
 - [x] Provision the `portfolio-waitlist` D1 database and apply its migration.
-- [ ] Deploy the Worker with the public export and verify a disposable signup and repeat
-  signup for each project. Confirm the expected rows in D1 and remove the
-  disposable entries.
+- [x] Deploy the waitlist Worker with the public export. Verify signup and
+  repeat signup on `joshuatex.com/api/waitlist` for each project, confirm one
+  row per project in D1, and remove the disposable entries.
 - [ ] Verify the project cards, text-size control, and signup form with a
   keyboard and mobile browser, including error recovery and confirmation.
 - [ ] Confirm the production host and public URL. The export workflow is

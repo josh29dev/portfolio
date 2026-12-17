@@ -90,13 +90,27 @@ npx wrangler dev --config tools/waitlist/wrangler.toml
 Open the URL printed by Wrangler to test submissions. The PocketBase preview
 continues to serve the portfolio and editor for content work.
 
-The production `WAITLIST` binding points to the provisioned `portfolio-waitlist`
-D1 database. Apply any pending remote migrations before deploying the Worker.
+The production Worker route in `tools/waitlist/wrangler.toml` covers
+`joshuatex.com/api/waitlist`. The portfolio host serves the project pages and
+their assets. The production `WAITLIST` binding points to the
+`portfolio-waitlist` D1 database. Apply any pending remote migrations before
+deploying the Worker.
 
 ```powershell
 npx wrangler d1 migrations apply WAITLIST --remote --config tools/waitlist/wrangler.toml
 npx wrangler deploy --config tools/waitlist/wrangler.toml
 ```
+
+After deploy, check the route with a request that creates no signup.
+
+```powershell
+curl.exe -i https://joshuatex.com/api/waitlist -H "Accept: application/json"
+```
+
+Expect HTTP 405 with `Allow: POST` and a JSON response. If the request returns
+404, check that Cloudflare lists `joshuatex.com/api/waitlist` as a route for
+`portfolio-waitlist`. Then submit a disposable address from each project page,
+confirm one D1 row per project after repeat submissions, and remove the test rows.
 
 Signups can be reviewed in the D1 console or with
 `npx wrangler d1 execute WAITLIST --remote --config tools/waitlist/wrangler.toml --command "SELECT project, email, joined_at FROM waitlist_entries ORDER BY joined_at DESC"`.

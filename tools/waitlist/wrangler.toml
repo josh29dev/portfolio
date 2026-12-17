@@ -1,6 +1,7 @@
 name = "portfolio-waitlist"
 main = "worker.mjs"
 compatibility_date = "2026-10-01"
+routes = [{ pattern = "joshuatex.com/api/waitlist", zone_name = "joshuatex.com" }]
 
 [assets]
 directory = "../../portfolio-public"
